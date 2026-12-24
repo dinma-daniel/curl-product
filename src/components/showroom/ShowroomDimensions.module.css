@@ -1,0 +1,293 @@
+/* The measuring stage in the specifications. Colours, gutter and
+   easing are inherited from .root in showroom.module.css. */
+
+.explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr);
+  gap: 48px clamp(32px, 4vw, 72px);
+  align-items: stretch;
+  margin-bottom: clamp(64px, 7vw, 112px);
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+}
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-bottom: 16px;
+}
+
+.listTitle {
+  font-size: clamp(19px, 1.55vw, 24px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+/* Units ---------------------------------------------------------------- */
+.units {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--ink);
+}
+
+.units::before {
+  content: "";
+  position: absolute;
+  inset: 3px 50% 3px 3px;
+  border-radius: 6px;
+  background: var(--paper);
+  transition: transform 420ms var(--ease);
+}
+
+.units[data-unit="in"]::before {
+  transform: translateX(100%);
+}
+
+.units button {
+  position: relative;
+  min-width: 44px;
+  height: 34px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 260ms var(--ease);
+}
+
+.units button[aria-pressed="true"] {
+  color: var(--text-ink);
+}
+
+/* Rows ----------------------------------------------------------------- */
+.list {
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+}
+
+.rowBtn {
+  display: block;
+  width: 100%;
+  padding: 15px 0;
+  text-align: left;
+}
+
+.rowBtn:focus-visible,
+.units button:focus-visible,
+.canvas:focus-visible {
+  outline: 1px dashed var(--accent);
+  outline-offset: 3px;
+}
+
+.rowTop {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.rowLabel {
+  color: var(--sisal);
+  transition:
+    color 300ms var(--ease),
+    transform 450ms var(--ease);
+}
+
+.rowValue {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted-2);
+  transition: color 300ms var(--ease);
+}
+
+.row[data-on] .rowLabel {
+  color: var(--accent);
+  transform: translateX(5px);
+}
+
+.row[data-on] .rowValue {
+  color: var(--white);
+}
+
+/* One row is always open, so the list keeps its height as they swap. */
+.rowNote {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  transition:
+    grid-template-rows 450ms var(--ease),
+    opacity 300ms var(--ease);
+}
+
+.rowNote > span {
+  overflow: hidden;
+  padding-left: 5px;
+}
+
+.row[data-on] .rowNote {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.row[data-on] .rowNote > span {
+  padding-top: 6px;
+}
+
+.fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform-origin: left;
+  animation: fill var(--hold) linear both;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Stage ---------------------------------------------------------------- */
+.stage {
+  position: relative;
+  min-height: 560px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: radial-gradient(75% 70% at 52% 46%, #57504a 0%, #39363a 52%, var(--panel) 100%);
+}
+
+.poster {
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  opacity: 0.5;
+  transition: opacity 600ms var(--ease);
+}
+
+.stage[data-ready] .poster {
+  opacity: 0;
+}
+
+.canvas,
+.lines,
+.labels {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 700ms var(--ease);
+}
+
+.stage[data-ready] .canvas {
+  opacity: 1;
+}
+
+.canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.lines,
+.labels {
+  pointer-events: none;
+}
+
+.lines path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: 0;
+}
+
+.labels span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.2;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+}
+
+.hint {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 44px 20px 16px;
+  background: linear-gradient(transparent, rgba(27, 26, 28, 0.72));
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--muted-2);
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  /* Model between the heading and the list, so a tap shows its result. */
+  .explorer {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .side {
+    display: contents;
+  }
+
+  .stage {
+    order: 1;
+    min-height: 0;
+    height: 104vw;
+    max-height: 62svh;
+    margin-top: 32px;
+  }
+
+  .listHead {
+    order: 2;
+    margin-top: 24px;
+  }
+
+  .list {
+    order: 3;
+  }
+
+  .hint span:last-child {
+    display: none;
+  }
+
+  .labels span {
+    font-size: 12px;
+  }
+
+  .rowBtn {
+    min-height: 48px;
+  }
+}

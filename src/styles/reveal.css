@@ -1,0 +1,61 @@
+:root {
+  --pu-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/*
+ * Scroll reveals. The hidden state hangs off [data-motion], which the inline
+ * script in the root layout sets before the first paint — applying it any later
+ * would show the content and then hide it. With no JavaScript the attribute
+ * never lands and everything renders in its final state.
+ *
+ * Stagger a group by setting --pu-delay per child.
+ */
+[data-motion] .pu-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 700ms var(--pu-ease) var(--pu-delay, 0ms),
+    transform 700ms var(--pu-ease) var(--pu-delay, 0ms);
+}
+
+/* Media panels grow in rather than slide, so the frame reads as settling. */
+[data-motion] .pu-reveal--rise {
+  transform: translateY(26px) scale(0.985);
+}
+
+[data-motion] .pu-reveal--fade {
+  transform: none;
+}
+
+[data-reveal="in"] .pu-reveal,
+[data-reveal="in"] .pu-reveal--rise,
+[data-reveal="in"] .pu-reveal--fade {
+  opacity: 1;
+  transform: none;
+}
+
+/*
+ * Word-by-word headings (<SplitWords>). Each word rises out of a soft blur on
+ * its own --w-delay, so a heading reads as being set rather than appearing.
+ * Inline-block so the transform applies; the spaces between stay real text.
+ */
+.pu-word {
+  display: inline-block;
+}
+
+[data-motion] .pu-word {
+  opacity: 0;
+  filter: blur(10px);
+  transform: translateY(0.38em) rotate(2.5deg);
+  transform-origin: 0 100%;
+  transition:
+    opacity 700ms var(--pu-ease) var(--w-delay, 0ms),
+    filter 800ms var(--pu-ease) var(--w-delay, 0ms),
+    transform 1000ms var(--pu-ease) var(--w-delay, 0ms);
+}
+
+[data-reveal="in"] .pu-word {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+}
