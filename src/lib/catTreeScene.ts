@@ -36,7 +36,9 @@ import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment
 export const PARTS = ["Base", "Pole", "PlatformMid", "PlatformTop"] as const;
 export type PartName = (typeof PARTS)[number];
 
-const MODEL_URL = "/product/cat-tree.glb";
+/** Subfolder the site is hosted under, if any (see next.config.ts). */
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const MODEL_URL = `${BASE}/product/cat-tree.glb`;
 
 /**
  * The hero camera, lifted from Blender's Cam_Hero so the live view opens on
@@ -56,7 +58,7 @@ export const HERO_VIEW = {
 let modelPromise: Promise<GLTF> | null = null;
 function loadModel() {
   if (!modelPromise) {
-    const draco = new DRACOLoader().setDecoderPath("/draco/");
+    const draco = new DRACOLoader().setDecoderPath(`${BASE}/draco/`);
     const loader = new GLTFLoader().setDRACOLoader(draco);
     modelPromise = loader.loadAsync(MODEL_URL).catch((err) => {
       // Let a later mount retry rather than caching the failure forever.
